@@ -21,18 +21,34 @@ class PlexUSBMapSensor(SensorEntity):
 
         lines = ["Plex Server"]
 
-        for usb_port, device in self._topology.items():
+        ports = list(self._topology.items())
 
-            lines.append(f" ├─ {usb_port}")
+        for p_index, (usb_port, device) in enumerate(ports):
+
+            is_last_port = p_index == len(ports) - 1
+            port_branch = "└─" if is_last_port else "├─"
+
+            lines.append(f" {port_branch} {usb_port}")
 
             if "hub" in device:
-                hub = device["hub"]
-                lines.append(f" │   └─ {hub['name']}")
 
-                for drive in hub["drives"]:
-                    lines.append(f" │       ├─ {drive}")
+                hub = device["hub"]
+
+                pipe = "    " if is_last_port else " │   "
+                lines.append(f"{pipe}└─ {hub['name']}")
+
+                drives = hub["drives"]
+
+                for d_index, drive in enumerate(drives):
+
+                    is_last_drive = d_index == len(drives) - 1
+                    drive_branch = "└─" if is_last_drive else "├─"
+
+                    lines.append(f"{pipe}    {drive_branch} {drive}")
 
             elif "drive" in device:
-                lines.append(f" │   └─ {device['drive']}")
+
+                pipe = "    " if is_last_port else " │   "
+                lines.append(f"{pipe}└─ {device['drive']}")
 
         return "\n".join(lines)
