@@ -1,0 +1,9 @@
+{
+  "domain": "plex_usb_map",
+  "name": "Plex USB Map",
+  "version": "0.1",
+  "documentation": "https://github.com/yourname/plex-usb-map",
+  "dependencies": [],
+  "codeowners": [],
+  "requirements": []
+}
